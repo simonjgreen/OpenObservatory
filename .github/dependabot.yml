@@ -41,6 +41,15 @@ updates:
       # Keep this aligned with pyproject.toml until that compatibility is tested.
       - dependency-name: numpy
         versions: [">=2.5"]
+      # The BirdNET inference runtime. ai-edge-litert 2.2.0 is what the
+      # detector was last verified against; CLAUDE.md says a detector is only
+      # supported once an automated fixture test passes on the target
+      # architecture, and that fixture has not been run on the Pi for any
+      # newer runtime. #52 held 2.3.0 for this reason and Dependabot proposed
+      # 2.4.1 the following week. Delete these two lines once
+      # tests/test_birdnet_fixture.py passes on the Pi with a newer runtime.
+      - dependency-name: ai-edge-litert
+        versions: [">2.2.0"]
     labels: ["dependencies", "python"]
     commit-message:
       prefix: "deps"
