@@ -261,6 +261,21 @@ class TestValidation:
             coerce_updates({"bind_port": 9000})
         assert "lockout" in exc.value.errors["bind_port"]
 
+    def test_the_database_mount_guard_cannot_be_switched_off_from_the_web_ui(
+        self,
+    ) -> None:
+        """ADR-078's refusal is not a form field.
+
+        It was listed in both registries at once, and `coerce_updates` reads
+        EDITABLE_BY_NAME first, so a POST naming this field was accepted even
+        though the same payload told the browser it was not editable. One
+        request could switch off the protection that stops a boot without the
+        SSD from forking the record onto the SD card.
+        """
+        with pytest.raises(SettingValueError) as exc:
+            coerce_updates({"database_require_mount": False})
+        assert "ADR-078" in exc.value.errors["database_require_mount"]
+
     def test_enum_choices_are_enforced_including_the_ones_we_narrowed(self) -> None:
         """`replay` is a valid Settings value and deliberately not offered
         here, because it needs a file path the browser may not choose."""

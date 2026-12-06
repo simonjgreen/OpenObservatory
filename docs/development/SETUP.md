@@ -467,6 +467,14 @@ Maintenance checklist:
   `TestTheAuditIsComplete::test_every_settings_field_is_classified_exactly_once`
   — reproduced on `0724363` with its own pins, so not from this update. The
   suite is not fully green.
+
+  **Amended the same day:** that failure is fixed. It was not a classification
+  bookkeeping error. `database_require_mount` was registered as editable *and*
+  non-editable, and `coerce_updates` reads the editable registry first, so the
+  API accepted a POST switching off ADR-078's mount guard while the same
+  payload told the browser the field was not editable. The editable entry is
+  removed, which is what ADR-078 and `DEPLOYMENT_AND_OPERATIONS.md` both
+  already said. The suite is now green: 1,165 passed, 9 skipped.
 - [x] Ruff check, mypy (67 files) and `pip check` pass. `oo --help` and all 12
   subcommand help paths render under typer 0.29.3 and click 8.5.1.
   `ruff format --check` reports 111 files unformatted, identically on the base
