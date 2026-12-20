@@ -6,11 +6,11 @@ requires-python = ">=3.12,<3.14"
 license = { text = "Apache-2.0" }
 
 dependencies = [
-  "fastapi==0.165.0",
-  "uvicorn[standard]==0.55.0",
+  "fastapi==0.168.1",
+  "uvicorn[standard]==0.58.0",
   "pydantic==2.14.4",
-  "pydantic-settings==2.16.3",
-  "SQLAlchemy==2.1.9",
+  "pydantic-settings==2.16.4",
+  "SQLAlchemy==2.1.10",
   "alembic==1.20.1",
   # Capped below 2.5 by numba, which librosa needs and the refinement runner
   # (`oo refine run`, charter item 5) therefore needs. numpy 2.5.2 makes
@@ -22,7 +22,7 @@ dependencies = [
   # and the pin are the constraint.
   "numpy==2.4.6",
   "soundfile==0.14.0",
-  "typer==0.29.3",
+  "typer==0.29.4",
   # Pinned, not left to typer's own `click>=8.0.0` range. click 8.2 changed
   # `Parameter.make_metavar()` to require a `ctx` argument; typer 0.15.1 still
   # calls it with none, so any fresh install resolving click >=8.2 makes every
@@ -32,7 +32,7 @@ dependencies = [
   "click==8.5.1",
   "rich==15.0.0",
   "structlog==26.1.0",
-  "prometheus-client==0.26.0",
+  "prometheus-client==0.27.0",
   "psutil==7.2.2",
   # Async MQTT client for the Milestone 6 publisher (config.py: mqtt_enabled,
   # off by default). Pure-Python wheel, no native build step, so unlike the
@@ -54,17 +54,17 @@ resample = ["soxr==1.2.0", "scipy==1.18.1"]
 # aarch64 wheel; ai-edge-litert is its maintained successor and does.
 birdnet = ["ai-edge-litert==2.2.0"]
 # PostgreSQL production profile (ADR-007).
-postgres = ["psycopg[binary]==3.3.9"]
+postgres = ["psycopg[binary]==3.3.10"]
 dev = [
   "pytest==9.2.0",
   "pytest-asyncio==1.5.0",
   "httpx==0.29.0",
-  "ruff==0.17.6",
-  "mypy==2.4.1",
+  "ruff==0.17.7",
+  "mypy==2.5.0",
   # Validates real emitted events against schemas/detection-event.schema.json
   # (tests/test_mqtt_schema.py) so the envelope cannot drift unnoticed again.
   "jsonschema==4.26.0",
-  "hypothesis==6.170.27",
+  "hypothesis==6.177.1",
   # Client for scripts/probe_display_channel.py, which measures what
   # /api/v1/display actually costs on the wire against a real station (ADR-038).
   # Not a runtime dependency: the server side is Starlette's own WebSocket.
