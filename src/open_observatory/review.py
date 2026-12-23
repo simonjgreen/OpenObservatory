@@ -137,7 +137,7 @@ def reviewed_detection_ids(
     if not ids:
         return set()
     rows = session.execute(
-        select(orm.Review.detection_id.distinct()).where(orm.Review.detection_id.in_(ids))
+        select(orm.Review.detection_id).distinct().where(orm.Review.detection_id.in_(ids))
     ).all()
     return {row[0] for row in rows}
 
