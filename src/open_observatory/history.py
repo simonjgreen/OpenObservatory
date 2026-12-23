@@ -820,13 +820,13 @@ def coverage(session: Session, window: Range) -> dict[str, object]:
     ).all()
     pauses: list[dict[str, object]] = []
     pause_intervals: list[tuple[datetime, datetime]] = []
-    for row in pause_rows:
-        finished = _aware(row.ended_utc) if row.ended_utc else _aware(row.ends_utc)
+    for pause in pause_rows:
+        finished = _aware(pause.ended_utc) if pause.ended_utc else _aware(pause.ends_utc)
         # Never past now: an open pause has not yet covered the time between
         # here and its deadline, and claiming it had would be a coverage figure
         # about the future.
         finished = min(finished, now)
-        start = max(_aware(row.started_utc), window.start)
+        start = max(_aware(pause.started_utc), window.start)
         end = min(finished, window.end)
         seconds = max(0.0, (end - start).total_seconds())
         if seconds <= 0:
@@ -834,13 +834,13 @@ def coverage(session: Session, window: Range) -> dict[str, object]:
         pause_intervals.append((start, end))
         pauses.append(
             {
-                "pause_id": str(row.id),
+                "pause_id": str(pause.id),
                 "start_utc": _iso(start),
                 "end_utc": _iso(end),
                 "seconds": round(seconds, 1),
-                "label": row.label,
-                "end_reason": row.end_reason,
-                "running": row.ended_utc is None,
+                "label": pause.label,
+                "end_reason": pause.end_reason,
+                "running": pause.ended_utc is None,
             }
         )
 

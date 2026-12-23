@@ -502,3 +502,39 @@ measurement the station is currently running.
 Rollback: restore `pyproject.toml`, `web/package.json`, `web/package-lock.json`
 and `.github/dependabot.yml` from `0724363`, reinstall the previous Python pins
 and run `npm ci && npm run build` in `web/`. No schema or data migrations.
+
+## Dependabot maintenance — 2026-12-23
+
+Milestone 9 maintenance covers #70, #71 and #72. The frontend PRs conflicted
+where adjacent version entries changed in both npm files. The combined
+lockfile retains all five updates. In #72, mypy 2.5.0 reported that
+`history.coverage` assigned two different SQLAlchemy result shapes to `row`.
+The second loop now uses `pause`. The queries and the separate accounting for
+capture and pauses (ADR-024 and ADR-055) are unchanged. No new ADR is needed.
+
+- [x] Keep NumPy 2.4.6 and ai-edge-litert 2.2.0. Check wheel availability
+  for the ten updated Python packages and psycopg-binary on CPython 3.12
+  for Linux ARM64.
+- [x] Verify the combined frontend with a clean npm install, 348 tests,
+  typecheck and production build. The install audit reported no vulnerabilities.
+- [x] Run Ruff, mypy, pip check, CLI help and the 60-second resampling check.
+  The 384 to 48 kHz test reported zero group delay.
+- [x] Run pytest on Python 3.12. The full run passed 1,174 tests and skipped
+  12 (eight optional detector checks, three WAV streams and one dated fixture).
+  After that run, move `distinct()` onto the SELECT in `reviewed_detection_ids`
+  to resolve a SQLAlchemy warning. SQLite and PostgreSQL compiled the same SQL
+  as before. All 31 affected tests passed with SQLAlchemy warnings made fatal.
+- [x] Serve the built dashboard locally with synthetic audio. Check health,
+  metrics and history, verify both PCM headers, 42 kHz ultrasonic tuning and
+  listener release on disconnect. The existing API middleware sets
+  `Cache-Control: no-store, must-revalidate`. One skipped test still expects
+  exactly `no-store`. After shutdown, history attributed zero seconds to the
+  microphone.
+- [ ] Before deployment, run the target smoke commands above. Pi CPU, memory
+  and dropped audio remain unmeasured for this update.
+
+To roll back the batch, restore `pyproject.toml`, `src/open_observatory/history.py`,
+`src/open_observatory/review.py`, `web/package.json` and `web/package-lock.json`
+from `677d9aa`. Reinstall the
+previous Python pins and run `npm ci && npm run build` in `web/`. There are
+no schema or data migrations.
